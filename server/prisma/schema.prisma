@@ -1,0 +1,85 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id          String   @id @default(cuid())
+  telegramId  BigInt   @unique
+  username    String?
+  firstName   String?
+  sparks      Int      @default(10)
+  tokens      Int      @default(0)
+  experience  Int      @default(0)
+  level       Int      @default(1)
+
+  pet         Pet?
+  ownedPets   PlayerPet[]
+  questClaims QuestClaim[]
+  gameEvents  GameEvent[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Pet {
+  id        String   @id @default(cuid())
+  name      String   @default("Lyumi")
+  type      String   @default("Radiance")
+  level     Int      @default(1)
+  hp        Int      @default(28)
+  maxHp     Int      @default(28)
+
+  playerId  String   @unique
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PlayerPet {
+  id         String   @id @default(cuid())
+  speciesId  String
+  name       String
+  type       String
+  rarity     String   @default("Common")
+  level      Int      @default(1)
+  hp         Int      @default(20)
+  maxHp      Int      @default(20)
+  experience Int      @default(0)
+  isActive   Boolean  @default(false)
+
+  playerId   String
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([playerId])
+  @@index([speciesId])
+}
+
+model QuestClaim {
+  id        String   @id @default(cuid())
+  questId   String
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  claimedAt DateTime @default(now())
+
+  @@unique([playerId, questId])
+}
+
+model GameEvent {
+  id        String   @id @default(cuid())
+  type      String
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([playerId, type])
+}
