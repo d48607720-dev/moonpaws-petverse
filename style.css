@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  font-family: "Nunito", sans-serif;
+  color: #f5efff;
+  background: #100b20;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #302052 0%, transparent 55%),
+    #100b20;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px 16px 100px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 36px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #b99be9;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.wallet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wallet span {
+  padding: 8px 10px;
+  border: 1px solid #59437d;
+  border-radius: 12px;
+  background: #211735;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.welcome {
+  margin-top: 26px;
+  padding: 24px 20px;
+  border: 1px solid #59437d;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #352052, #1c1530);
+}
+
+.eyebrow {
+  color: #c5a5ff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.welcome h2 {
+  margin: 12px 0 6px;
+  font-size: 25px;
+}
+
+.welcome p:last-child {
+  margin-bottom: 0;
+  color: #c8bddb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.content {
+  margin-top: 28px;
+}
+
+.content h2 {
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+
+.region-card,
+.creature-card,
+.quest-card,
+.profile-card,
+.stat-card {
+  border: 1px solid #44315f;
+  border-radius: 18px;
+  background: #1c1530;
+}
+
+.region-card {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 16px;
+}
+
+.region-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 95px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #49336a, #211936);
+  font-size: 27px;
+}
+
+.region-info h3,
+.creature-card h3,
+.quest-card h3 {
+  margin: 8px 0 5px;
+}
+
+.region-info p,
+.creature-card p,
+.quest-card p {
+  color: #b9accd;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status {
+  color: #a9f5c6;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.locked {
+  opacity: 0.65;
+}
+
+.locked .status {
+  color: #c2b4d5;
+}
+
+.primary-button {
+  margin-top: 8px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #a879ed;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.primary-button:active {
+  transform: scale(0.97);
+}
+
+.muted {
+  color: #b9accd;
+  font-size: 13px;
+}
+
+.creature-list {
+  display: grid;
+  gap: 12px;
+}
+
+.creature-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px;
+}
+
+.creature-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #302148;
+  font-size: 34px;
+}
+
+.creature-card h3 {
+  margin-top: 0;
+}
+
+.creature-card p {
+  margin: 4px 0;
+}
+
+.creature-card span {
+  color: #c4a5ff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.quest-card {
+  margin-bottom: 13px;
+  padding: 17px;
+}
+
+.quest-card > span {
+  color: #c4a5ff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.quest-card strong {
+  color: #f4d68a;
+  font-size: 12px;
+}
+
+.profile-card {
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 12px;
+  border: 2px solid #9c75d5;
+  border-radius: 50%;
+  background: #302148;
+  font-size: 40px;
+}
+
+.profile-card h3 {
+  margin: 8px 0 3px;
+}
+
+.profile-card p,
+.profile-card > span {
+  color: #b9accd;
+  font-size: 12px;
+}
+
+.progress {
+  height: 9px;
+  margin: 16px 0 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #392b4e;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #b78aff;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 17px 8px;
+}
+
+.stat-card strong {
+  color: #d2b4ff;
+  font-size: 22px;
+}
+
+.stat-card span {
+  color: #b9accd;
+  font-size: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-around;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #44315f;
+  background: rgba(20, 13, 35, 0.96);
+  backdrop-filter: blur(15px);
+}
+
+.nav-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #9b8eae;
+}
+
+.nav-item span {
+  font-size: 20px;
+}
+
+.nav-item small {
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.nav-item.active {
+  background: #302148;
+  color: #d2b4ff;
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .region-card {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .region-art {
+    min-width: 75px;
+    font-size: 22px;
+  }
+}
